@@ -2,15 +2,18 @@
 import './App.css'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
+import { CartProvider } from './context/CartContext'
 import { HomeProduct } from './pages/home/HomeProduct'
 
 function App() {
 
   return (
     <>
-      <Navbar/>
-      <HomeProduct></HomeProduct>
-      <Footer/>
+      <CartProvider>
+        <Navbar/>
+          <HomeProduct></HomeProduct>
+        <Footer/>
+      </CartProvider>
     </>
   )
 }

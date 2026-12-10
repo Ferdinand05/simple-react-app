@@ -46,19 +46,17 @@ export function HomeProduct() {
               onSelectedCategory={setSelectedCategory}
             />
           </div>
-          <div className="grid gap-2 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {
-              (filteredProducts.length !== 0)
-                ?
-                filteredProducts.map((product) => (
-                  <ProductCard product={product} key={product.id}/>
-                ))
-                :
-                <div>
-                  <h1 className="text-center mt-10 text-xl text-gray-600 font-semibold">Data tidak ditemukan...</h1>
+              {filteredProducts.length > 0 ? (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                  {filteredProducts.map((product) => (
+                    <ProductCard product={product} key={product.id} />
+                  ))}
                 </div>
-            }
-          </div>
+              ) : (
+                <div className="py-12 text-center">
+                  <h1 className="text-lg text-gray-600">Data tidak ditemukan...</h1>
+                </div>
+              )}
         </section>
       </Container>
     </>
