@@ -1,28 +1,37 @@
 import { ProductCard } from "../../components/ProductCard"
 import { Container } from "../../components/Container"
-import { PRODUCTS } from "../../data/product"
+import { PRODUCTS, type ProductCategoryType } from "../../data/product"
+import { SelectedFilter } from "../../components/SelectedFilter"
+import { useMemo, useState } from "react"
 
 
 export function HomeProduct() {
   const products  = PRODUCTS
 
+  const [selectedCategory,setSelectedCategory] = useState<ProductCategoryType>("All")
+
+  const filteredProducts = useMemo(() => {
+    console.log(`Menjalankan filter product. category : ${selectedCategory} `)
+
+    if (selectedCategory == "All") {
+      return products
+    }
+
+    return products.filter((val) => val.category == selectedCategory)
+
+  },[selectedCategory])
+
   return (
     <>
       <Container>
         <section>
-          <div className="py-4">
-            <select id="category" className="ps-2 text-lg w-md h-8 border rounded-sm border-gray-500">
-              <option disabled selected>Select Category</option>
-              <option>Tops</option>
-              <option>Outerwear</option>
-              <option>Accessories</option>
-              <option>Bottoms</option>
-            </select>
-          </div>
+          <SelectedFilter
+            selectedCategory={selectedCategory}
+            onSelectedCategory={setSelectedCategory} />
           <div className="grid gap-2 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {
-            products.map((product) => (
-              <ProductCard product={product}/>
+            filteredProducts.map((product) => (
+              <ProductCard product={product} key={product.id}/>
             ))
           }
           </div>

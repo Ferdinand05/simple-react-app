@@ -1,9 +1,12 @@
 // src/data/products.js
 
+
+export type ProductCategoryType = "All" | "Tops" | "Bottoms" | "Outerwear" | "Accessories"
+
 export type ProductType = {
   id: number,
   name: string,
-  category: "Tops" | "Bottoms" | "Outerwear" | "Accessories",
+  category: ProductCategoryType,
   price: number,
   image : string
 }
