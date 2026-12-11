@@ -14,7 +14,7 @@ export function SelectedFilter({selectedCategory,onSelectedCategory} : SelectedF
       <select id="category"
         value={selectedCategory}
         onChange={(e) => onSelectedCategory(e.target.value as ProductCategoryType)}
-        className="ps-2 text-lg w-sm h-8 border rounded-sm border-gray-500">
+        className="ps-2 text-lg w-sm h-10 border rounded-sm border-gray-300">
         {
           categories.map((c,i) => (
             <option key={i} value={c}>
