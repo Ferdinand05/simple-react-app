@@ -4,6 +4,7 @@ import { PRODUCTS, type ProductCategoryType } from "../../data/product"
 import { SelectedFilter } from "../../components/filter/SelectedFilter"
 import { useMemo, useState } from "react"
 import { SearchInput } from "../../components/filter/SearchInput"
+import { useCart } from "../../hooks/UseCart"
 
 
 export function HomeProduct() {
@@ -33,7 +34,7 @@ export function HomeProduct() {
         });
   },[selectedCategory, keyword])
 
-
+  const {addToCart} = useCart()
 
   return (
     <>
@@ -49,7 +50,11 @@ export function HomeProduct() {
               {filteredProducts.length > 0 ? (
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                   {filteredProducts.map((product) => (
-                    <ProductCard product={product} key={product.id} />
+                    <ProductCard
+                      product={product}
+                      key={product.id}
+                      onAddToCart={addToCart}
+                    />
                   ))}
                 </div>
               ) : (

@@ -1,5 +1,6 @@
 
 import './App.css'
+import { CartDrawer } from './components/CartDrawer'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { CartProvider } from './context/CartContext'
@@ -11,7 +12,8 @@ function App() {
     <>
       <CartProvider>
         <Navbar/>
-          <HomeProduct></HomeProduct>
+        <HomeProduct></HomeProduct>
+        <CartDrawer/>
         <Footer/>
       </CartProvider>
     </>
